@@ -83,7 +83,7 @@ class ContactMessage extends Model
                             ->where('created_at', '<=', '2026-11-09 00:00:00');
                     });
             } else {
-                $q->whereRaw("name REGEXP '[\\x{0400}-\\x{04FF}]' OR subject REGEXP '[\\x{0400}-\\x{04FF}]' OR message REGEXP '[\\x{0400}-\\x{04FF}]'")
+                $q->whereRaw("name REGEXP '\\\\p{Cyrillic}' OR subject REGEXP '\\\\p{Cyrillic}' OR message REGEXP '\\\\p{Cyrillic}'")
                     ->orWhere('message', 'like', '%goo.su%')
                     ->orWhere('message', 'like', '%.ru/%')
                     ->orWhere('message', 'like', '%.su/%')
