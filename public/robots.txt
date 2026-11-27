@@ -1,4 +1,15 @@
 User-agent: *
+Allow: /
+Allow: /products
+Allow: /kategori/
+Allow: /tipe/
+Allow: /about
+Allow: /projects
+Allow: /clients
+Allow: /contact
+Allow: /help
+Allow: /storage/
+Allow: /build/
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /tenant
@@ -15,5 +26,16 @@ Disallow: /email/
 Disallow: /test-fcm-push
 Disallow: /products/*/brochure
 Disallow: /projects/*/brochure
+
+User-agent: Googlebot
+Allow: /
+Allow: /kategori/
+Allow: /tipe/
+Allow: /products/
+
+User-agent: Googlebot-Image
+Allow: /storage/
+Allow: /images/
+Allow: /icons/
 
 Sitemap: https://rhantech.com/sitemap.xml

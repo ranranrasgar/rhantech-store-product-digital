@@ -5,24 +5,24 @@
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
     @include('components.theme-init')
     @include('components.pwa-head')
-    <title>@yield('title', ($company->company_name ?? 'rhantech') . ' - We Build Digital Experiences')</title>
-    <meta name="description" content="@yield('meta_description', $company->about_text ?? 'We build scalable, modern, and impactful digital solutions for businesses worldwide.')"/>
-    <meta name="keywords" content="@yield('meta_keywords', 'software house indonesia, jasa pembuatan website, jual source code, web development, mobile app development, UI/UX design')"/>
-    <meta name="author" content="{{ $company->company_name ?? 'rhantech' }}"/>
-    <meta name="robots" content="@yield('meta_robots', 'index, follow, max-image-preview:large')"/>
+    <title>@yield('title', 'Rhantech - Jual Source Code Aplikasi, Sistem Kasir POS & Produk Digital Indonesia')</title>
+    <meta name="description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir POS, sistem informasi sekolah, toko online & produk digital siap pakai bergaransi di Rhantech.')"/>
+    <meta name="keywords" content="@yield('meta_keywords', 'rhantech, jual source code, aplikasi kasir pos, sistem informasi web, source code laravel, script php, mobile app')"/>
+    <meta name="author" content="{{ $company->company_name ?? 'Rhantech' }}"/>
+    <meta name="robots" content="@yield('meta_robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')"/>
     <link rel="canonical" href="@yield('canonical_url', url()->current())" />
 
     <meta property="og:locale" content="id_ID"/>
     <meta property="og:type" content="@yield('og_type', 'website')"/>
-    <meta property="og:site_name" content="{{ $company->company_name ?? 'rhantech' }}"/>
-    <meta property="og:title" content="@yield('title', ($company->company_name ?? 'rhantech') . ' - We Build Digital Experiences')"/>
-    <meta property="og:description" content="@yield('meta_description', $company->about_text ?? 'We build scalable, modern, and impactful digital solutions for businesses worldwide.')"/>
+    <meta property="og:site_name" content="{{ $company->company_name ?? 'Rhantech' }}"/>
+    <meta property="og:title" content="@yield('title', 'Rhantech - Jual Source Code Aplikasi, Sistem Kasir POS & Produk Digital Indonesia')"/>
+    <meta property="og:description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir POS, sistem informasi sekolah, toko online & produk digital siap pakai bergaransi di Rhantech.')"/>
     <meta property="og:url" content="@yield('canonical_url', url()->current())"/>
     <meta property="og:image" content="@yield('meta_image', isset($company) && $company->logo ? asset('storage/'.$company->logo) : '')"/>
 
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="@yield('title', ($company->company_name ?? 'rhantech') . ' - We Build Digital Experiences')"/>
-    <meta name="twitter:description" content="@yield('meta_description', $company->about_text ?? 'We build scalable, modern, and impactful digital solutions for businesses worldwide.')"/>
+    <meta name="twitter:title" content="@yield('title', 'Rhantech - Jual Source Code Aplikasi, Sistem Kasir POS & Produk Digital Indonesia')"/>
+    <meta name="twitter:description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir POS, sistem informasi sekolah, toko online & produk digital siap pakai bergaransi di Rhantech.')"/>
     <meta name="twitter:image" content="@yield('meta_image', isset($company) && $company->logo ? asset('storage/'.$company->logo) : '')"/>
     @include('components.seo-organization')
     @yield('schema_json_ld')

@@ -27,11 +27,57 @@ class SitemapController extends Controller
     {
         return array_merge(
             $this->staticUrls(),
+            $this->categoryUrls(),
+            $this->typeUrls(),
             $this->productUrls(),
             $this->projectUrls(),
             $this->helpUrls(),
             $this->storeUrls()
         );
+    }
+
+    /**
+     * @return array<int, array{loc: string, lastmod: string|null, priority?: string, changefreq?: string}>
+     */
+    private function categoryUrls(): array
+    {
+        $urls = [];
+        $categories = \App\Models\ProductCategory::query()
+            ->whereHas('products', fn ($q) => $q->published())
+            ->get(['id', 'slug', 'name', 'updated_at']);
+
+        foreach ($categories as $cat) {
+            $urls[] = [
+                'loc' => route('products.category', $cat->slug ?: $cat->id),
+                'lastmod' => $cat->updated_at?->toAtomString(),
+                'priority' => '0.85',
+                'changefreq' => 'weekly',
+            ];
+        }
+
+        return $urls;
+    }
+
+    /**
+     * @return array<int, array{loc: string, lastmod: string|null, priority?: string, changefreq?: string}>
+     */
+    private function typeUrls(): array
+    {
+        $urls = [];
+        $types = \App\Models\ProductType::query()
+            ->whereHas('products', fn ($q) => $q->published())
+            ->get(['id', 'slug', 'name', 'updated_at']);
+
+        foreach ($types as $type) {
+            $urls[] = [
+                'loc' => route('products.type', $type->slug ?: $type->id),
+                'lastmod' => $type->updated_at?->toAtomString(),
+                'priority' => '0.8',
+                'changefreq' => 'weekly',
+            ];
+        }
+
+        return $urls;
     }
 
     /**

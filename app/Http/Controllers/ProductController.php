@@ -18,28 +18,54 @@ class ProductController extends Controller
             ->withCount(['reviews' => fn($q) => $q->where('is_visible', true)])
             ->published();
 
+        $currentCategory = null;
         if ($request->filled('category')) {
             $catVal = $request->category;
-            $query->where(function($q) use ($catVal) {
-                $q->where('product_category_id', $catVal);
-                if (is_string($catVal) && !is_numeric($catVal)) {
-                    $q->orWhereHas('category', function($cq) use ($catVal) {
-                        $cq->where('name', $catVal);
-                    });
-                }
-            });
+            if (is_numeric($catVal)) {
+                $currentCategory = \App\Models\ProductCategory::find($catVal);
+            } else {
+                $currentCategory = \App\Models\ProductCategory::where('slug', $catVal)
+                    ->orWhere('name', $catVal)
+                    ->first();
+            }
+
+            if ($currentCategory) {
+                $query->where('product_category_id', $currentCategory->id);
+            } else {
+                $query->where(function($q) use ($catVal) {
+                    $q->where('product_category_id', $catVal);
+                    if (is_string($catVal)) {
+                        $q->orWhereHas('category', function($cq) use ($catVal) {
+                            $cq->where('name', $catVal)->orWhere('slug', $catVal);
+                        });
+                    }
+                });
+            }
         }
 
+        $currentType = null;
         if ($request->filled('type')) {
             $typeVal = $request->type;
-            $query->where(function($q) use ($typeVal) {
-                $q->where('product_type_id', $typeVal);
-                if (is_string($typeVal) && !is_numeric($typeVal)) {
-                    $q->orWhereHas('type', function($tq) use ($typeVal) {
-                        $tq->where('name', $typeVal);
-                    });
-                }
-            });
+            if (is_numeric($typeVal)) {
+                $currentType = \App\Models\ProductType::find($typeVal);
+            } else {
+                $currentType = \App\Models\ProductType::where('slug', $typeVal)
+                    ->orWhere('name', $typeVal)
+                    ->first();
+            }
+
+            if ($currentType) {
+                $query->where('product_type_id', $currentType->id);
+            } else {
+                $query->where(function($q) use ($typeVal) {
+                    $q->where('product_type_id', $typeVal);
+                    if (is_string($typeVal)) {
+                        $q->orWhereHas('type', function($tq) use ($typeVal) {
+                            $tq->where('name', $typeVal)->orWhere('slug', $typeVal);
+                        });
+                    }
+                });
+            }
         }
 
         if ($request->filled('store')) {
@@ -248,7 +274,19 @@ class ProductController extends Controller
                 ->get();
         }
 
-        return view('products.index', compact('products', 'categories', 'types', 'stores', 'banners', 'topProducts', 'sponsoredStores', 'matchedStores', 'sponsoredAds'));
+        return view('products.index', compact('products', 'categories', 'types', 'stores', 'banners', 'topProducts', 'sponsoredStores', 'matchedStores', 'sponsoredAds', 'currentCategory', 'currentType'));
+    }
+
+    public function category(Request $request, string $slug)
+    {
+        $request->merge(['category' => $slug]);
+        return $this->index($request);
+    }
+
+    public function type(Request $request, string $slug)
+    {
+        $request->merge(['type' => $slug]);
+        return $this->index($request);
     }
 
     public function show(Request $request, string $slug)

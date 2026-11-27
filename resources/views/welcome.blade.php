@@ -1,8 +1,73 @@
 @extends('layouts.public')
-@section('title', ($company->company_name ?? 'rhantech') . ' - We Build Digital Experiences')
+@section('title', 'Rhantech - Jual Source Code Aplikasi, Sistem Kasir POS & Produk Digital Indonesia')
 @section('canonical_url', url('/'))
-@section('meta_description', $company->short_description ?? ($company->about_text ?? 'Solusi pembuatan website profesional, aplikasi mobile, sistem kasir (POS), dan penjualan source code berkualitas tinggi di Indonesia.'))
-@section('meta_keywords', 'software house indonesia, jasa pembuatan website, jual source code, aplikasi kasir, sistem informasi web, mobile app development, rhantech')
+@section('meta_description', 'Pusat jual beli source code aplikasi web & mobile terlengkap di Indonesia. Tersedia aplikasi kasir (POS), sistem informasi bisnis, template website, dan script pemrograman (Laravel, PHP, React, Flutter, Python) siap pakai bergaransi.')
+@section('meta_keywords', 'rhantech, jual source code, beli source code aplikasi, download source code, aplikasi kasir pos, produk digital indonesia, source code laravel, script php native mysql, codeigniter, aplikasi react flutter, template website bisnis, software house bandung')
+@section('meta_robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
+
+@section('schema_json_ld')
+@php
+    $homepageSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'WebSite',
+                '@id' => url('/') . '#website',
+                'url' => url('/'),
+                'name' => 'Rhantech',
+                'description' => 'Marketplace produk digital dan jual beli source code aplikasi web & mobile terlengkap di Indonesia.',
+                'potentialAction' => [
+                    '@type' => 'SearchAction',
+                    'target' => [
+                        '@type' => 'EntryPoint',
+                        'urlTemplate' => route('products.index') . '?search={search_term_string}',
+                    ],
+                    'query-input' => 'required name=search_term_string',
+                ],
+            ],
+            [
+                '@type' => 'FAQPage',
+                '@id' => url('/') . '#faq',
+                'mainEntity' => [
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Apa itu Rhantech?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Rhantech adalah marketplace produk digital dan software house terpercaya di Indonesia yang menyediakan ribuan source code aplikasi web, aplikasi kasir (POS), sistem informasi, template website, dan aplikasi mobile siap deploy.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Bahasa pemrograman dan framework apa saja yang tersedia di Rhantech?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Rhantech menyediakan source code berbasis Laravel, PHP Native (MySQL/MariaDB), CodeIgniter, React, Next.js, Python, Flutter Android/iOS, C#, dan Delphi.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Apakah source code aplikasi kasir (POS) di Rhantech siap pakai?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Ya, semua aplikasi kasir POS dan sistem bisnis di Rhantech sudah lengkap dengan database SQL, panduan instalasi, dan dukungan langsung dari developer terverifikasi.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Bagaimana cara membeli dan mengunduh produk digital di Rhantech?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Pembeli cukup memilih produk, melakukan checkout melalui metode pembayaran digital otomatis (QRIS, Transfer Bank, E-Wallet), dan file source code langsung dapat diunduh secara instan dari dashboard.',
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($homepageSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+@endsection
 
 @section('content')
 
@@ -1007,7 +1072,7 @@
         <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar scroll-smooth py-0.5 px-0.5 whitespace-nowrap" style="-ms-overflow-style: none; scrollbar-width: none;">
             {{-- 3 Kategori yang terlihat langsung --}}
             @foreach($visibleCategories as $cat)
-                <a href="{{ route('products.index', ['category' => $cat->id]) }}" 
+                <a href="{{ route('products.category', $cat->slug ?: $cat->id) }}" 
                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-surface dark:bg-slate-800 border border-outline-variant hover:border-primary text-on-surface dark:text-gray-200 shrink-0 transition-colors whitespace-nowrap">
                     <span>{{ $cat->name }}</span>
                     @if($cat->products_count > 0)
@@ -1025,7 +1090,7 @@
                     <option value="">+ Lainnya ({{ $comboCategories->count() }})</option>
                     <option value="{{ route('products.index') }}">Semua Kategori</option>
                     @foreach($comboCategories as $cCat)
-                        <option value="{{ route('products.index', ['category' => $cCat->id]) }}">
+                        <option value="{{ route('products.category', $cCat->slug ?: $cCat->id) }}">
                             {{ $cCat->name }} ({{ $cCat->products_count }})
                         </option>
                     @endforeach
@@ -1174,6 +1239,112 @@
         </div>
     </section>
     @endif
+
+    {{-- SEO TOPICAL AUTHORITY & DIRECTORY SECTION --}}
+    <section class="py-8 px-4 max-w-[1280px] mx-auto border-t border-outline-variant/30 text-left">
+        <div class="mb-6">
+            <span class="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-primary mb-1">
+                <span class="material-symbols-outlined text-[15px]">code_blocks</span> Ekosistem Teknologi & Pemrograman
+            </span>
+            <h2 class="text-lg sm:text-xl md:text-2xl font-black text-on-background dark:text-white leading-tight">
+                Pusat Jual Source Code & Aplikasi Digital Terlengkap di Indonesia
+            </h2>
+            <p class="text-xs sm:text-sm text-on-surface-variant mt-2 leading-relaxed max-w-4xl">
+                Rhantech adalah marketplace resmi produk digital dan software house terpercaya. Kami menyediakan ribuan source code aplikasi siap pakai, sistem kasir (POS), aplikasi manajemen bisnis, template website, dan aplikasi mobile yang dikembangkan oleh para programmer dan vendor terverifikasi.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-2xl bg-surface border border-outline-variant/50">
+                <div class="flex items-center gap-2 mb-2 text-primary font-bold text-sm">
+                    <span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+                    <h3>Aplikasi Kasir (POS) & Toko</h3>
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                    Sistem Point of Sale modern untuk toko retail, minimarket, cafe, restoran, bengkel, apotek, dan koperasi. Dilengkapi barcode scanner, cetak struk thermal, laporan laba rugi, dan multi-cabang.
+                </p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                    <a href="{{ route('products.category', 'point-of-sale-pos-kasir') }}" class="text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded hover:bg-primary/20">POS Kasir</a>
+                    <a href="{{ route('products.category', 'accounting-finance') }}" class="text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded hover:bg-primary/20">Akuntansi</a>
+                    <a href="{{ route('products.category', 'inventory-manajemen-stok') }}" class="text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded hover:bg-primary/20">Inventory</a>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-surface border border-outline-variant/50">
+                <div class="flex items-center gap-2 mb-2 text-emerald-500 font-bold text-sm">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                    <h3>Bahasa Pemrograman & Framework</h3>
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                    Koleksi source code berbasis PHP Native (MySQL/MariaDB), Laravel, CodeIgniter, React, Next.js, Python, Flutter Android/iOS, C#, dan Delphi. 100% full source code tanpa enkripsi, siap kustomisasi.
+                </p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                    <a href="{{ route('products.category', 'laravel') }}" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded hover:bg-emerald-500/20">Laravel</a>
+                    <a href="{{ route('products.category', 'php-native') }}" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded hover:bg-emerald-500/20">PHP Native</a>
+                    <a href="{{ route('products.category', 'codeigniter') }}" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded hover:bg-emerald-500/20">CodeIgniter</a>
+                    <a href="{{ route('products.category', 'react') }}" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded hover:bg-emerald-500/20">React & Next.js</a>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-surface border border-outline-variant/50">
+                <div class="flex items-center gap-2 mb-2 text-sky-500 font-bold text-sm">
+                    <span class="material-symbols-outlined text-[18px]">hub</span>
+                    <h3>Sistem Informasi & SaaS Siap Deploy</h3>
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                    Aplikasi instansi sekolah (SIM Akademik), manajemen klinik & apotek, reservasi tiket, HRIS penggajian karyawan, dan sistem multi-tenant e-commerce yang siap di-deploy ke server online.
+                </p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                    <a href="{{ route('products.category', 'sistem-informasi-sekolah-akademik') }}" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded hover:bg-sky-500/20">SIM Sekolah</a>
+                    <a href="{{ route('products.category', 'kesehatan-klinik-apotek') }}" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded hover:bg-sky-500/20">Klinik & Apotek</a>
+                    <a href="{{ route('products.category', 'e-commerce-online-store') }}" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded hover:bg-sky-500/20">Toko Online</a>
+                </div>
+            </div>
+        </div>
+
+        {{-- FAQ INTERAKTIF GOOGLE RICH RESULTS --}}
+        <div class="p-4 md:p-6 rounded-2xl bg-surface-container/40 border border-outline-variant/40"
+             x-data="{ activeFaq: null }">
+            <h3 class="text-sm md:text-base font-black text-on-background dark:text-white mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-[20px]">help</span>
+                Pertanyaan yang Sering Diajukan (FAQ)
+            </h3>
+            <div class="space-y-2">
+                <div class="rounded-xl bg-surface border border-outline-variant/50 overflow-hidden">
+                    <button type="button" @click="activeFaq = activeFaq === 1 ? null : 1"
+                            class="w-full text-left p-3 flex items-center justify-between font-bold text-xs sm:text-sm text-on-background dark:text-white">
+                        <span>Bagaimana cara membeli dan mendownload source code di Rhantech?</span>
+                        <span class="material-symbols-outlined transition-transform duration-200" :class="activeFaq === 1 ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="activeFaq === 1" x-collapse class="px-3 pb-3 text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/30 pt-2">
+                        Pilih produk yang Anda butuhkan, klik Beli Sekarang, selesaikan pembayaran instan via QRIS atau Transfer Bank. Setelah terkonfirmasi otomatis, link download source code dan panduan instalasi langsung aktif di akun Anda.
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-surface border border-outline-variant/50 overflow-hidden">
+                    <button type="button" @click="activeFaq = activeFaq === 2 ? null : 2"
+                            class="w-full text-left p-3 flex items-center justify-between font-bold text-xs sm:text-sm text-on-background dark:text-white">
+                        <span>Apakah source code bergaransi dan bisa dikembangkan ulang?</span>
+                        <span class="material-symbols-outlined transition-transform duration-200" :class="activeFaq === 2 ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="activeFaq === 2" x-collapse class="px-3 pb-3 text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/30 pt-2">
+                        Ya! Semua source code yang dijual bersifat open source (clean code tanpa enkripsi ionCube) sehingga Anda bebas mengedit, memodifikasi, dan mendeploy ke server manapun sesuai kebutuhan bisnis Anda.
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-surface border border-outline-variant/50 overflow-hidden">
+                    <button type="button" @click="activeFaq = activeFaq === 3 ? null : 3"
+                            class="w-full text-left p-3 flex items-center justify-between font-bold text-xs sm:text-sm text-on-background dark:text-white">
+                        <span>Apakah tersedia layanan kustomisasi dan jasa pembuatan website?</span>
+                        <span class="material-symbols-outlined transition-transform duration-200" :class="activeFaq === 3 ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="activeFaq === 3" x-collapse class="px-3 pb-3 text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/30 pt-2">
+                        Tentu. Tim engineer Rhantech menyediakan layanan kustomisasi fitur, integrasi payment gateway, instalasi server VPS, hingga pembuatan software custom dari nol untuk instansi dan perusahaan.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     {{-- MOBILE FOOTER --}}
     <footer class="mt-8 py-6 px-4 bg-surface-container dark:bg-slate-900 border-t border-outline-variant/40 text-center text-xs text-on-surface-variant">

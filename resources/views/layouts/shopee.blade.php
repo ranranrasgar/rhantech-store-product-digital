@@ -5,26 +5,26 @@
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
     @include('components.theme-init')
     @include('components.pwa-head')
-    <title>@yield('title', 'Jual Source Code & Aplikasi Digital Siap Pakai - ' . ($company->company_name ?? 'R-Tech'))</title>
-    <meta name="description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir (POS), sistem informasi sekolah, toko online, template website, dan produk digital siap pakai terpercaya.')"/>
-    <meta name="keywords" content="@yield('meta_keywords', 'jual source code, download aplikasi kasir pos, sistem informasi web, template laravel, source code php, aplikasi toko online, script php indonesia, aplikasi sekolah')"/>
-    <meta name="author" content="{{ $company->company_name ?? 'R-Tech' }}"/>
+    <title>@yield('title', 'Jual Source Code & Aplikasi Digital Siap Pakai - ' . ($company->company_name ?? 'Rhantech'))</title>
+    <meta name="description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir (POS), sistem informasi sekolah, toko online, template website, dan produk digital siap pakai terpercaya di Rhantech.')"/>
+    <meta name="keywords" content="@yield('meta_keywords', 'rhantech, jual source code, download aplikasi kasir pos, sistem informasi web, template laravel, source code php, aplikasi toko online, script php indonesia, aplikasi sekolah')"/>
+    <meta name="author" content="{{ $company->company_name ?? 'Rhantech' }}"/>
     <meta name="robots" content="@yield('meta_robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')"/>
     <link rel="canonical" href="@yield('canonical_url', url()->current())" />
 
     {{-- Open Graph / Facebook --}}
     <meta property="og:locale" content="id_ID"/>
     <meta property="og:type" content="@yield('og_type', 'website')"/>
-    <meta property="og:site_name" content="{{ $company->company_name ?? 'R-Tech' }}"/>
-    <meta property="og:title" content="@yield('title', 'Jual Source Code & Aplikasi Digital Siap Pakai - ' . ($company->company_name ?? 'R-Tech'))"/>
-    <meta property="og:description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir (POS), sistem informasi sekolah, toko online, template website, dan produk digital siap pakai terpercaya.')"/>
+    <meta property="og:site_name" content="{{ $company->company_name ?? 'Rhantech' }}"/>
+    <meta property="og:title" content="@yield('title', 'Jual Source Code & Aplikasi Digital Siap Pakai - ' . ($company->company_name ?? 'Rhantech'))"/>
+    <meta property="og:description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir (POS), sistem informasi sekolah, toko online, template website, dan produk digital siap pakai terpercaya di Rhantech.')"/>
     <meta property="og:url" content="@yield('canonical_url', url()->current())"/>
     <meta property="og:image" content="@yield('meta_image', isset($company) && $company->logo ? asset('storage/'.$company->logo) : '')"/>
 
     {{-- Twitter / X Card --}}
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="@yield('title', 'Jual Source Code & Aplikasi Digital Siap Pakai - ' . ($company->company_name ?? 'R-Tech'))"/>
-    <meta name="twitter:description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir (POS), sistem informasi sekolah, toko online, template website, dan produk digital siap pakai terpercaya.')"/>
+    <meta name="twitter:title" content="@yield('title', 'Jual Source Code & Aplikasi Digital Siap Pakai - ' . ($company->company_name ?? 'Rhantech'))"/>
+    <meta name="twitter:description" content="@yield('meta_description', 'Pusat jual beli source code aplikasi web, aplikasi kasir (POS), sistem informasi sekolah, toko online, template website, dan produk digital siap pakai terpercaya di Rhantech.')"/>
     <meta name="twitter:image" content="@yield('meta_image', isset($company) && $company->logo ? asset('storage/'.$company->logo) : '')"/>
 
     {{-- Global Structured Data (Schema.org) --}}

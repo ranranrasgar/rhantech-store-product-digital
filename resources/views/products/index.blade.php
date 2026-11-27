@@ -1,14 +1,42 @@
 @extends('layouts.shopee')
 @php
-    $isFilteredListing = request()->anyFilled(['search', 'category', 'type', 'store', 'min_price', 'max_price', 'sort']);
     $catalogPage = $products->currentPage();
+    $hasSearch = request()->filled('search');
+    $hasPriceFilter = request()->filled('min_price') || request()->filled('max_price');
+    $hasSort = request()->filled('sort');
+    $hasStore = request()->filled('store');
+    
+    // URL dianggap filter khusus (noindex) hanya jika ada parameter pencarian, rentang harga, atau sort
+    $isNoIndexFilter = $hasSearch || $hasPriceFilter || $hasSort || ($hasStore && empty($currentCategory) && empty($currentType));
+
+    if (!empty($currentCategory)) {
+        $pageTitle = 'Jual Source Code & Aplikasi ' . $currentCategory->name . ' Siap Pakai' . ($catalogPage > 1 ? ' - Hal ' . $catalogPage : '') . ' - ' . ($company->company_name ?? 'Rhantech');
+        $pageDesc = 'Katalog jual beli dan download source code aplikasi ' . $currentCategory->name . ' terlengkap. Sistem kasir, web & mobile siap pakai bergaransi resmi di Rhantech.';
+        $pageKeywords = 'source code ' . $currentCategory->name . ', aplikasi ' . $currentCategory->name . ', download ' . $currentCategory->name . ', script ' . $currentCategory->name . ', sistem informasi ' . $currentCategory->name . ', template ' . $currentCategory->name . ', rhantech';
+        $canonicalUrl = route('products.category', $currentCategory->slug ?: $currentCategory->id) . ($catalogPage > 1 ? '?page=' . $catalogPage : '');
+        $collectionName = 'Katalog Aplikasi ' . $currentCategory->name;
+    } elseif (!empty($currentType)) {
+        $pageTitle = 'Jual ' . $currentType->name . ' & Aplikasi Digital Siap Pakai' . ($catalogPage > 1 ? ' - Hal ' . $catalogPage : '') . ' - ' . ($company->company_name ?? 'Rhantech');
+        $pageDesc = 'Pusat jual beli ' . $currentType->name . ' aplikasi digital, website & sistem bisnis terpercaya dan siap pakai di Rhantech.';
+        $pageKeywords = $currentType->name . ', jual ' . $currentType->name . ', download ' . $currentType->name . ', produk digital indonesia, rhantech';
+        $canonicalUrl = route('products.type', $currentType->slug ?: $currentType->id) . ($catalogPage > 1 ? '?page=' . $catalogPage : '');
+        $collectionName = 'Katalog ' . $currentType->name;
+    } else {
+        $pageTitle = 'Jual Source Code Aplikasi & Produk Digital Siap Pakai' . ($catalogPage > 1 ? ' - Halaman ' . $catalogPage : '') . ' - ' . ($company->company_name ?? 'Rhantech');
+        $pageDesc = 'Katalog terlengkap jual beli source code aplikasi web, aplikasi kasir (POS), sistem informasi sekolah, toko online, Android/iOS & script PHP siap pakai bergaransi.';
+        $pageKeywords = 'aplikasi kasir pos, source code web, jual source code laravel, script php indonesia, sistem informasi sekolah, template website, download source code murah, rhantech';
+        $canonicalUrl = route('products.index', $catalogPage > 1 ? ['page' => $catalogPage] : []);
+        $collectionName = 'Katalog Produk Digital & Source Code Aplikasi';
+    }
 @endphp
-@section('title', 'Jual Source Code & Aplikasi Digital Siap Pakai' . ($catalogPage > 1 ? ' - Halaman ' . $catalogPage : '') . ' - ' . ($company->company_name ?? 'R-Tech'))
-@section('meta_description', 'Katalog terlengkap jual beli source code aplikasi web, aplikasi kasir (POS), sistem informasi sekolah, toko online, Android/iOS & script PHP siap pakai bergaransi.')
-@section('meta_keywords', 'aplikasi kasir pos, source code web, jual source code laravel, script php indonesia, sistem informasi sekolah, template website, download source code murah')
-@section('canonical_url', $isFilteredListing ? url()->full() : route('products.index', $catalogPage > 1 ? ['page' => $catalogPage] : []))
-@if($isFilteredListing)
+@section('title', $pageTitle)
+@section('meta_description', $pageDesc)
+@section('meta_keywords', $pageKeywords)
+@section('canonical_url', $canonicalUrl)
+@if($isNoIndexFilter)
 @section('meta_robots', 'noindex, follow')
+@else
+@section('meta_robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
 @endif
 
 @section('schema_json_ld')
@@ -16,9 +44,9 @@
 {
   "@@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Katalog Produk Digital & Source Code Aplikasi",
-  "description": "Katalog terlengkap jual beli source code aplikasi web, kasir POS, sistem informasi sekolah, toko online siap pakai.",
-  "url": "{{ route('products.index') }}",
+  "name": "{{ $collectionName }}",
+  "description": "{{ $pageDesc }}",
+  "url": "{{ $canonicalUrl }}",
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -31,8 +59,8 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Katalog Produk Digital",
-        "item": "{{ route('products.index') }}"
+        "name": "{{ $collectionName }}",
+        "item": "{{ $canonicalUrl }}"
       }
     ]
   }

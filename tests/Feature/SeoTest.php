@@ -385,4 +385,50 @@ class SeoTest extends TestCase
         $response->assertSee('"@type":"BreadcrumbList"', false);
         $response->assertSee('<meta property="og:type" content="article"', false);
     }
+
+    public function test_category_and_type_pages_are_indexable_and_included_in_sitemap(): void
+    {
+        Cache::flush();
+        $category = \App\Models\ProductCategory::forceCreate([
+            'name' => 'Point of Sale (POS) & Kasir',
+            'slug' => 'point-of-sale-pos-kasir',
+        ]);
+        $type = \App\Models\ProductType::forceCreate([
+            'name' => 'Source Code',
+            'slug' => 'source-code',
+        ]);
+
+        $this->makeProduct([
+            'product_category_id' => $category->id,
+            'product_type_id' => $type->id,
+        ]);
+
+        // Category landing page
+        $catResponse = $this->get('/kategori/point-of-sale-pos-kasir');
+        $catResponse->assertOk();
+        $catResponse->assertSee('Jual Source Code &amp; Aplikasi Point of Sale (POS) &amp; Kasir Siap Pakai', false);
+        $catResponse->assertSee('name="robots" content="index, follow', false);
+        $catResponse->assertSee(route('products.category', 'point-of-sale-pos-kasir'), false);
+
+        // Type landing page
+        $typeResponse = $this->get('/tipe/source-code');
+        $typeResponse->assertOk();
+        $typeResponse->assertSee('Jual Source Code &amp; Aplikasi Digital Siap Pakai', false);
+        $typeResponse->assertSee('name="robots" content="index, follow', false);
+
+        // Sitemap contains category and type URLs
+        $sitemapResponse = $this->get('/sitemap.xml');
+        $sitemapResponse->assertOk();
+        $sitemapResponse->assertSee(route('products.category', 'point-of-sale-pos-kasir'), false);
+        $sitemapResponse->assertSee(route('products.type', 'source-code'), false);
+    }
+
+    public function test_homepage_has_faq_and_website_schema(): void
+    {
+        $response = $this->get('/');
+        $response->assertOk();
+        $response->assertSee('"@type":"FAQPage"', false);
+        $response->assertSee('Apa itu Rhantech?', false);
+        $response->assertSee('Pusat Jual Source Code & Aplikasi Digital Terlengkap di Indonesia', false);
+    }
 }
