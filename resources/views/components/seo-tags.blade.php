@@ -1,4 +1,11 @@
-@if($googleSiteVerification = config('services.google.site_verification'))
+@php
+    $googleSiteVerification = config('services.google.site_verification');
+    if ($googleSiteVerification && str_contains($googleSiteVerification, 'google-site-verification=')) {
+        $googleSiteVerification = str_replace('google-site-verification=', '', $googleSiteVerification);
+    }
+    $googleSiteVerification = is_string($googleSiteVerification) ? trim($googleSiteVerification, " \"'") : null;
+@endphp
+@if($googleSiteVerification)
     <meta name="google-site-verification" content="{{ $googleSiteVerification }}"/>
 @endif
 @if($googleAnalyticsId = config('services.google.analytics_id'))
