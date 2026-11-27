@@ -90,6 +90,20 @@
                     <div class="text-base font-black text-emerald-600 dark:text-emerald-400">{{ number_format($readCount ?? 0) }}</div>
                 </div>
             </div>
+
+            @if(($totalCount ?? 0) > 0)
+            <form method="POST" action="{{ route('admin.messages.clean-spam') }}" 
+                  onsubmit="return confirm('Apakah Anda yakin ingin membersihkan semua pesan spam bot secara otomatis?');"
+                  class="inline-block">
+                @csrf
+                <button type="submit" 
+                        class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+                        title="Hapus massal semua pesan spam yang terdeteksi">
+                    <span class="material-symbols-outlined text-[18px]">auto_delete</span>
+                    <span>Bersihkan Pesan Spam</span>
+                </button>
+            </form>
+            @endif
         </div>
     </div>
 

@@ -248,6 +248,7 @@ Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(
     Route::delete('projects/image/{image}', [ProjectController::class, 'destroyImage'])->name('projects.image.destroy');
     Route::resource('projects', ProjectController::class)->except(['show']);
     Route::resource('testimonials', TestimonialController::class)->except(['show']);
+    Route::post('messages/clean-spam', [ContactMessageController::class, 'cleanSpam'])->name('messages.clean-spam');
     Route::post('messages/bulk-action', [ContactMessageController::class, 'bulkAction'])->name('messages.bulk-action');
     Route::delete('messages/bulk-destroy', [ContactMessageController::class, 'bulkDestroy'])->name('messages.bulk-destroy');
     Route::patch('messages/{message}/toggle-read', [ContactMessageController::class, 'toggleRead'])->name('messages.toggle-read');

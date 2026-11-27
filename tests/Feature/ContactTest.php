@@ -114,5 +114,53 @@ class ContactTest extends TestCase
         ]);
         Mail::assertNothingSent();
     }
+
+    public function test_admin_can_clean_spam_messages(): void
+    {
+        $admin = \App\Models\User::factory()->create(['role' => 'Admin']);
+
+        // Buat pesan spam (cyrillic / shortlink / bot)
+        ContactMessage::forceCreate([
+            'name' => 'orittitoff',
+            'email' => 'spam@goo.su',
+            'subject' => 'Ура! Вам подарок',
+            'message' => 'Заберите тут: https://goo.su/12345',
+        ]);
+
+        // Buat pesan asli
+        ContactMessage::forceCreate([
+            'name' => 'Ahmad Pelanggan',
+            'email' => 'ahmad@example.com',
+            'subject' => 'Tanya Proyek',
+            'message' => 'Halo apakah ada diskon untuk pembuatan sistem kasir?',
+        ]);
+
+        $this->assertEquals(2, ContactMessage::count());
+
+        // Jalankan clean spam via web endpoint
+        $response = $this->actingAs($admin)->post(route('admin.messages.clean-spam'));
+        $response->assertSessionHas('success');
+
+        // Pesan spam harus terhapus, pesan asli tetap ada
+        $this->assertEquals(1, ContactMessage::count());
+        $this->assertDatabaseHas('contact_messages', ['email' => 'ahmad@example.com']);
+        $this->assertDatabaseMissing('contact_messages', ['name' => 'orittitoff']);
+    }
+
+    public function test_artisan_messages_clean_spam_command_works(): void
+    {
+        ContactMessage::forceCreate([
+            'name' => 'Williamlound',
+            'email' => 'spam@test.ru',
+            'subject' => 'Spam bot',
+            'message' => 'Check out https://workers.dev/xyz',
+        ]);
+
+        $this->artisan('messages:clean-spam')
+            ->expectsOutputToContain('Pesan terdeteksi spam: 1')
+            ->assertExitCode(0);
+
+        $this->assertEquals(0, ContactMessage::count());
+    }
 }
 

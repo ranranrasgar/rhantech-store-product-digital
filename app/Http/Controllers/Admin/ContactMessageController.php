@@ -69,6 +69,45 @@ class ContactMessageController extends Controller
     }
 
     /**
+     * Bersihkan pesan spam massal otomatis
+     */
+    public function cleanSpam(Request $request)
+    {
+        $mode = $request->input('mode', 'spam');
+
+        if ($mode === 'all') {
+            $count = ContactMessage::count();
+            \Illuminate\Support\Facades\DB::table('contact_messages')->truncate();
+            return redirect()->route('admin.messages.index')
+                ->with('success', "Seluruh inbox berhasil dikosongkan ({$count} pesan dihapus).");
+        }
+
+        // Cari pesan spam berdasarkan pola spam
+        $query = ContactMessage::spam();
+
+        $totalSpam = $query->count();
+        if ($totalSpam === 0) {
+            return redirect()->route('admin.messages.index')
+                ->with('success', 'Tidak ditemukan pesan spam. Inbox Anda sudah bersih.');
+        }
+
+        $deleted = 0;
+        do {
+            $batchIds = (clone $query)->limit(5000)->pluck('id');
+            if ($batchIds->isEmpty()) {
+                break;
+            }
+            $batchCount = \Illuminate\Support\Facades\DB::table('contact_messages')
+                ->whereIn('id', $batchIds)
+                ->delete();
+            $deleted += $batchCount;
+        } while ($batchCount > 0);
+
+        return redirect()->route('admin.messages.index')
+            ->with('success', "Berhasil membersihkan {$deleted} pesan spam dari inbox.");
+    }
+
+    /**
      * Hapus global / massal (Bulk Destroy)
      */
     public function bulkDestroy(Request $request)

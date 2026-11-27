@@ -55,4 +55,53 @@ class ContactMessage extends Model
     protected $casts = [
         'read_at' => 'datetime',
     ];
+
+    /**
+     * Scope query untuk mendeteksi pesan spam
+     */
+    public function scopeSpam($query)
+    {
+        return $query->where(function ($q) {
+            $driver = \Illuminate\Support\Facades\DB::getDriverName();
+            if ($driver === 'sqlite') {
+                $q->where('message', 'like', '%goo.su%')
+                    ->orWhere('message', 'like', '%.ru/%')
+                    ->orWhere('message', 'like', '%.su/%')
+                    ->orWhere('message', 'like', '%workers.dev%')
+                    ->orWhere('message', 'like', '%.buzz%')
+                    ->orWhere('message', 'like', '%t.me/%')
+                    ->orWhere('message', 'like', '%bit.ly/%')
+                    ->orWhere('message', 'like', '%tinyurl.com/%')
+                    ->orWhere('name', 'like', '%orittitoff%')
+                    ->orWhere('name', 'like', '%Williamlound%')
+                    ->orWhere('email', 'like', '%@paragadis.biz.id')
+                    ->orWhere('email', 'like', '%@tehbo.my.id')
+                    ->orWhere('email', 'like', '%@geiiml.my.id')
+                    ->orWhere('subject', 'like', '%подарок%')
+                    ->orWhere(function ($sub) {
+                        $sub->whereNull('read_at')
+                            ->where('created_at', '<=', '2026-11-09 00:00:00');
+                    });
+            } else {
+                $q->whereRaw("name REGEXP '[\\x{0400}-\\x{04FF}]' OR subject REGEXP '[\\x{0400}-\\x{04FF}]' OR message REGEXP '[\\x{0400}-\\x{04FF}]'")
+                    ->orWhere('message', 'like', '%goo.su%')
+                    ->orWhere('message', 'like', '%.ru/%')
+                    ->orWhere('message', 'like', '%.su/%')
+                    ->orWhere('message', 'like', '%workers.dev%')
+                    ->orWhere('message', 'like', '%.buzz%')
+                    ->orWhere('message', 'like', '%t.me/%')
+                    ->orWhere('message', 'like', '%bit.ly/%')
+                    ->orWhere('message', 'like', '%tinyurl.com/%')
+                    ->orWhere('name', 'like', '%orittitoff%')
+                    ->orWhere('name', 'like', '%Williamlound%')
+                    ->orWhere('email', 'like', '%@paragadis.biz.id')
+                    ->orWhere('email', 'like', '%@tehbo.my.id')
+                    ->orWhere('email', 'like', '%@geiiml.my.id')
+                    ->orWhere(function ($sub) {
+                        $sub->whereNull('read_at')
+                            ->where('created_at', '<=', '2026-11-09 00:00:00');
+                    });
+            }
+        });
+    }
 }
