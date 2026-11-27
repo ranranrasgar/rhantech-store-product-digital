@@ -26,7 +26,20 @@
         $organizationSchema['address'] = [
             '@type' => 'PostalAddress',
             'streetAddress' => $company->address,
+            'addressLocality' => 'Bandung',
+            'addressRegion' => 'Jawa Barat',
+            'postalCode' => '40293',
             'addressCountry' => 'ID',
+        ];
+        $organizationSchema['geo'] = [
+            '@type' => 'GeoCoordinates',
+            'latitude' => -6.9188,
+            'longitude' => 107.6766,
+        ];
+        $organizationSchema['areaServed'] = [
+            ['@type' => 'City', 'name' => 'Bandung'],
+            ['@type' => 'AdministrativeArea', 'name' => 'Jawa Barat'],
+            ['@type' => 'Country', 'name' => 'Indonesia'],
         ];
     }
 

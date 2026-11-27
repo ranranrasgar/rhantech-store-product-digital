@@ -297,6 +297,11 @@ class SeoTest extends TestCase
 
     public function test_analytics_and_verification_render_only_when_configured(): void
     {
+        config([
+            'services.google.analytics_id' => null,
+            'services.google.site_verification' => null,
+        ]);
+
         $this->get('/products')
             ->assertDontSee('googletagmanager', false)
             ->assertDontSee('google-site-verification', false);

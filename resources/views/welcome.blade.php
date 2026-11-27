@@ -2,7 +2,7 @@
 @section('title', 'Rhantech - Jual Source Code Aplikasi, Sistem Kasir POS & Produk Digital Indonesia')
 @section('canonical_url', url('/'))
 @section('meta_description', 'Pusat jual beli source code aplikasi web & mobile terlengkap di Indonesia. Tersedia aplikasi kasir (POS), sistem informasi bisnis, template website, dan script pemrograman (Laravel, PHP, React, Flutter, Python) siap pakai bergaransi.')
-@section('meta_keywords', 'rhantech, jual source code, beli source code aplikasi, download source code, aplikasi kasir pos, produk digital indonesia, source code laravel, script php native mysql, codeigniter, aplikasi react flutter, template website bisnis, software house bandung')
+@section('meta_keywords', 'rhantech, aplikasi pos bandung, aplikasi kasir bandung, jasa pembuatan pos bandung, software kasir bandung, jual source code, beli source code aplikasi, download source code, aplikasi kasir pos, produk digital indonesia, source code laravel, script php native mysql, codeigniter, aplikasi react flutter, template website bisnis, software house bandung')
 @section('meta_robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
 
 @section('schema_json_ld')
@@ -59,6 +59,14 @@
                         'acceptedAnswer' => [
                             '@type' => 'Answer',
                             'text' => 'Pembeli cukup memilih produk, melakukan checkout melalui metode pembayaran digital otomatis (QRIS, Transfer Bank, E-Wallet), dan file source code langsung dapat diunduh secara instan dari dashboard.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Apakah Rhantech melayani pembuatan dan pemasangan aplikasi POS di Bandung?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Ya, tim Rhantech berlokasi di Bandung (Arcamanik, Kota Bandung) dan melayani penyediaan source code aplikasi kasir POS, kustomisasi sistem toko, serta instalasi server bagi UMKM dan bisnis di Bandung maupun seluruh wilayah Indonesia.',
                         ],
                     ],
                 ],
@@ -1340,6 +1348,17 @@
                     </button>
                     <div x-show="activeFaq === 3" x-collapse class="px-3 pb-3 text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/30 pt-2">
                         Tentu. Tim engineer Rhantech menyediakan layanan kustomisasi fitur, integrasi payment gateway, instalasi server VPS, hingga pembuatan software custom dari nol untuk instansi dan perusahaan.
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-surface border border-outline-variant/50 overflow-hidden">
+                    <button type="button" @click="activeFaq = activeFaq === 4 ? null : 4"
+                            class="w-full text-left p-3 flex items-center justify-between font-bold text-xs sm:text-sm text-on-background dark:text-white">
+                        <span>Apakah Rhantech melayani pembuatan dan pembelian aplikasi POS di Bandung?</span>
+                        <span class="material-symbols-outlined transition-transform duration-200" :class="activeFaq === 4 ? 'rotate-180' : ''">expand_more</span>
+                    </button>
+                    <div x-show="activeFaq === 4" x-collapse class="px-3 pb-3 text-xs text-on-surface-variant leading-relaxed border-t border-outline-variant/30 pt-2">
+                        Tentu! Rhantech berbasis di Arcamanik, Kota Bandung, dan menyediakan aplikasi kasir (POS) siap pakai untuk toko retail, cafe, apotek, dan minimarket di wilayah Bandung Raya dan seluruh Indonesia.
                     </div>
                 </div>
             </div>
