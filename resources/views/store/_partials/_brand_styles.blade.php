@@ -64,32 +64,61 @@
     }
     .bp-socials a:hover { color: var(--brand-text); border-color: var(--brand); }
 
-    /* Tautan: geser menyamping di ponsel, daftar di desktop */
+    /* Tautan Bio Link: vertikal penuh berwarna sesuai editor (/dashboard/appearance) di HP & Desktop */
     .bp-links-wrap { margin-top: 18px; }
-    .bp-links-label { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--bp-muted); }
-    .bp-links {
-        display: flex; gap: 8px; margin: 0 -16px; padding: 0 16px 2px; overflow-x: auto;
-        scroll-snap-type: x proximity; scroll-padding-left: 16px; scrollbar-width: none;
-    }
-    .bp-links::-webkit-scrollbar { display: none; }
+    .bp-links-label { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--bp-muted); }
+    .bp-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .bp-link {
-        flex: 0 0 76%; max-width: 280px; min-height: 64px; padding: 10px; border-radius: 14px; scroll-snap-align: start;
-        display: flex; align-items: center; gap: 10px; background: var(--bp-surface); border: 1px solid var(--bp-line);
-        color: var(--bp-ink); text-decoration: none; transition: border-color .15s, transform .15s;
+        grid-column: span 2 / span 2; position: relative; overflow: hidden;
+        padding: 10px 12px; border-radius: 8px; display: flex; align-items: center; gap: 10px;
+        color: #fff; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.08);
+        transition: transform .15s, filter .15s;
     }
-    .bp-link:only-child { flex-basis: 100%; max-width: none; }
-    .bp-link:hover { border-color: var(--brand); }
+    .bp-link:hover { filter: brightness(1.05); transform: translateY(-1px); }
     .bp-link:active { transform: scale(0.985); }
+    .bp-link-badge {
+        position: absolute; top: 4px; right: 8px; padding: 1px 6px; border-radius: 999px;
+        background: rgba(255,255,255,.24); color: #fff; font-size: 8px; font-weight: 800; text-transform: uppercase;
+    }
     .bp-link-tile {
-        width: 44px; height: 44px; flex: none; border-radius: 11px; overflow: hidden; color: #fff;
+        width: 40px; height: 40px; flex: none; border-radius: 10px; overflow: hidden;
+        background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.2); color: #fff;
         display: flex; align-items: center; justify-content: center;
     }
     .bp-link-tile img { width: 100%; height: 100%; object-fit: cover; }
-    .bp-link-tile .material-symbols-outlined { font-size: 22px; }
-    .bp-link-text { min-width: 0; flex: 1; }
-    .bp-link-title { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bp-link-sub { display: block; margin-top: 1px; font-size: 12px; color: var(--bp-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bp-link-go { flex: none; color: var(--bp-muted); font-size: 16px; }
+    .bp-link-tile .material-symbols-outlined { font-size: 20px; }
+    .bp-link-text { min-width: 0; flex: 1; text-align: left; }
+    .bp-link-title { display: block; font-size: 13px; font-weight: 800; line-height: 1.25; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bp-link-sub { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: rgba(255,255,255,.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bp-link-desc { display: block; margin-top: 1px; font-size: 10px; font-weight: 400; color: rgba(255,255,255,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bp-link-go { flex: none; color: rgba(255,255,255,.78); font-size: 15px; }
+
+    .bp-link-card {
+        display: flex; flex-direction: column; overflow: hidden; border-radius: 8px;
+        background: var(--bp-surface); border: 1px solid var(--bp-line); color: var(--bp-ink); text-decoration: none;
+        transition: border-color .15s, transform .15s;
+    }
+    .bp-link-card:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .bp-link-grid { grid-column: span 1 / span 1; }
+    .bp-link-fullcard { grid-column: span 2 / span 2; }
+    .bp-link-media { position: relative; width: 100%; overflow: hidden; background: var(--bp-line); }
+    .bp-link-media-sq { aspect-ratio: 1 / 1; }
+    .bp-link-media-wide { aspect-ratio: 16 / 9; }
+    .bp-link-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bp-link-grad { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; }
+    .bp-link-grad .material-symbols-outlined { font-size: 28px; }
+    .bp-link-badge-dark {
+        position: absolute; top: 6px; left: 6px; padding: 2px 6px; border-radius: 4px;
+        background: rgba(0,0,0,.65); color: #fff; font-size: 9px; font-weight: 800; text-transform: uppercase;
+    }
+    .bp-link-card-body { padding: 10px; display: flex; flex-direction: column; gap: 3px; }
+    .bp-link-card-title { font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--bp-ink); }
+    .bp-link-card-sub { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bp-link-card-desc { font-size: 10px; color: var(--bp-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .bp-link-cta {
+        margin-top: 6px; padding: 7px 10px; border-radius: 6px; color: #fff; font-size: 11px; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
 
     /* Etalase */
     .bp-main { min-width: 0; margin-top: 24px; }
@@ -164,8 +193,7 @@
         }
         .bp-avatar { margin-top: 0; border: 0; width: 88px; height: 88px; }
         .bp-btn-ghost { background: transparent; }
-        .bp-links { flex-direction: column; margin: 0; padding: 0; overflow: visible; }
-        .bp-link { flex: none; max-width: none; background: var(--bp-bg); border-color: transparent; }
+        .bp-links { margin: 0; padding: 0; overflow: visible; }
         .bp-socials a { background: transparent; }
         .bp-main { margin-top: 28px; }
         .bp-chips { margin-left: 0; margin-right: 0; padding: 0; flex-wrap: wrap; overflow: visible; }
