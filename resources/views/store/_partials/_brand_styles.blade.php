@@ -22,50 +22,49 @@
         --brand-text: color-mix(in srgb, var(--brand) 58%, #fff);
     }
 
-    .bp-cover { width: 100%; aspect-ratio: 3 / 1; max-height: 280px; background-size: cover; background-position: center; }
-    .bp-shell { max-width: 1240px; margin: 0 auto; padding: 0 16px 32px; }
+    .bp-shell { max-width: 1240px; margin: 0 auto; padding: 14px 16px 32px; }
 
-    /* Identitas */
+    /* Identitas ringkas horizontal: Bio Link langsung terlihat tanpa perlu scroll */
     .bp-card { position: relative; }
+    .bp-id-row { display: flex; align-items: center; gap: 12px; }
     .bp-avatar {
-        width: 84px; height: 84px; margin-top: -42px; border-radius: 22px; overflow: hidden; position: relative;
-        border: 4px solid var(--bp-bg); background: var(--brand); color: var(--brand-ink);
-        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 26px;
+        width: 52px; height: 52px; flex: none; border-radius: 14px; overflow: hidden; position: relative;
+        border: 2px solid var(--bp-surface); background: var(--brand); color: var(--brand-ink);
+        display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+        box-shadow: 0 3px 10px rgba(0,0,0,.1);
     }
     .bp-avatar.is-pro { outline: 2px solid #f59e0b; outline-offset: -2px; }
     .bp-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .bp-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 23px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
-    .bp-name .ph-seal-check { color: var(--brand-text); font-size: 20px; }
-    .bp-pro { padding: 2px 7px; border-radius: 6px; background: #0f172a; color: #fbbf24; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; }
-    .bp-bio { margin: 6px 0 0; color: var(--bp-muted); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-    .bp-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--bp-muted); font-size: 13px; }
-    .bp-meta li { display: flex; align-items: center; gap: 4px; }
-    .bp-meta b { color: var(--bp-ink); font-weight: 700; }
-    .bp-meta .ph-star { color: #f59e0b; }
-
-    .bp-actions { display: flex; gap: 8px; margin-top: 14px; }
-    .bp-btn {
-        flex: 1; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid transparent; cursor: pointer;
-        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        font-size: 14px; font-weight: 700; white-space: nowrap; transition: filter .15s, background .15s;
+    .bp-id-text { min-width: 0; flex: 1; }
+    .bp-name { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; font-size: 18px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+    .bp-name .ph-seal-check { color: var(--brand-text); font-size: 16px; }
+    .bp-pro { padding: 1px 6px; border-radius: 5px; background: #0f172a; color: #fbbf24; font-size: 9px; font-weight: 800; letter-spacing: 0.04em; }
+    .bp-bio {
+        margin: 3px 0 0; color: var(--bp-muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .bp-btn .ph { font-size: 17px; }
-    .bp-btn-primary { background: var(--brand); color: var(--brand-ink); }
-    .bp-btn-primary:hover { filter: brightness(1.08); }
-    .bp-btn-ghost { background: var(--bp-surface); border-color: var(--bp-line); color: var(--bp-ink); }
-    .bp-btn-ghost:hover { background: var(--brand-soft); }
-    .bp-btn-icon { flex: 0 0 44px; padding: 0; }
-    .bp-btn-block { width: 100%; margin-top: 8px; }
 
-    .bp-socials { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .bp-socials a {
-        width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-        background: var(--bp-surface); border: 1px solid var(--bp-line); color: var(--bp-muted); transition: color .15s, border-color .15s;
+    .bp-subbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .bp-socials { display: flex; flex-wrap: wrap; gap: 5px; }
+    .bp-socials a, .bp-socials button {
+        width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+        background: var(--bp-surface); border: 1px solid var(--bp-line); color: var(--bp-muted);
+        cursor: pointer; text-decoration: none; font-size: 14px; transition: color .15s, border-color .15s;
     }
-    .bp-socials a:hover { color: var(--brand-text); border-color: var(--brand); }
+    .bp-socials a:hover, .bp-socials button:hover { color: var(--brand-text); border-color: var(--brand); }
+    .bp-pill-group { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .bp-pill-btn {
+        height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--bp-line);
+        background: var(--bp-surface); color: var(--bp-ink); cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+        font-size: 11px; font-weight: 700; white-space: nowrap; transition: border-color .15s, background .15s;
+    }
+    .bp-pill-btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .bp-pill-btn.is-active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-text); }
+    .bp-pill-block { width: 100%; height: 32px; border-radius: 10px; }
 
     /* Tautan Bio Link: vertikal penuh berwarna sesuai editor (/dashboard/appearance) di HP & Desktop */
-    .bp-links-wrap { margin-top: 18px; }
+    .bp-links-wrap { margin-top: 12px; }
     .bp-links-label { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--bp-muted); }
     .bp-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .bp-link {
@@ -181,20 +180,18 @@
     }
 
     @media (min-width: 1024px) {
-        .bp-cover { max-height: 240px; aspect-ratio: auto; height: 240px; }
         .bp-shell {
             display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start;
-            padding: 0 32px 48px;
+            padding: 24px 32px 48px;
         }
-        .bp-side { position: sticky; top: 84px; margin-top: -72px; z-index: 2; }
+        .bp-side { position: sticky; top: 84px; margin-top: 0; z-index: 2; }
         .bp-card {
-            padding: 20px; background: var(--bp-surface); border: 1px solid var(--bp-line); border-radius: 22px;
+            padding: 18px; background: var(--bp-surface); border: 1px solid var(--bp-line); border-radius: 22px;
             max-height: calc(100vh - 104px); overflow-y: auto; scrollbar-width: thin;
         }
-        .bp-avatar { margin-top: 0; border: 0; width: 88px; height: 88px; }
-        .bp-btn-ghost { background: transparent; }
+        .bp-avatar { border: 0; width: 58px; height: 58px; }
         .bp-links { margin: 0; padding: 0; overflow: visible; }
-        .bp-socials a { background: transparent; }
+        .bp-socials a, .bp-socials button { background: transparent; }
         .bp-main { margin-top: 28px; }
         .bp-chips { margin-left: 0; margin-right: 0; padding: 0; flex-wrap: wrap; overflow: visible; }
         .bp-sort { max-width: none; }

@@ -2,6 +2,7 @@
 <!-- Floating Chat Widget -->
 <!-- Floating Chat Widget -->
     <div x-data="buyerChatWidget()" x-init="initWidget()" class="fixed bottom-4 right-4 z-50 items-end flex">
+        @if(!View::hasSection('hide_floating_chat'))
         <!-- Chat Button (Closed State) -->
         <button x-show="!chatOpen" @click="toggleChat(true)" x-transition.opacity 
                 class="bg-primary/95 hover:bg-primary text-white shadow-none hover:shadow-none transition-all flex items-center justify-center gap-1.5 font-bold p-3 md:px-3.5 md:py-2 rounded-full md:rounded-xl backdrop-blur-xs relative cursor-pointer group hover:scale-105 active:scale-95" 
@@ -13,6 +14,7 @@
                 <div class="absolute -top-1 -right-1 bg-amber-400 text-slate-900 text-[9px] font-black px-1.5 py-0.2 rounded-full border-2 border-white animate-bounce shadow" x-text="unreadTotal"></div>
             </template>
         </button>
+        @endif
 
         <!-- Chat Window (Opened State) -->
         <div x-show="chatOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-4" class="bg-white w-screen h-[100dvh] md:w-[650px] md:h-[480px] fixed md:relative bottom-0 right-0 md:rounded-t-xl shadow-none flex border border-outline-variant/40 overflow-hidden z-[60]" style="display: none;">

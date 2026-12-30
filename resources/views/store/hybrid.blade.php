@@ -3,17 +3,10 @@
 @section('title', $store->name . ' - Official Store & Portofolio')
 @section('meta_description', Str::limit(strip_tags($store->description ?: 'Kunjungi toko resmi ' . $store->name . '. Temukan berbagai produk digital dan portofolio berkualitas.'), 160))
 @section('canonical_url', url('/' . $store->slug))
+@section('hide_floating_chat', true)
 
 @section('content')
 @php
-    $banner = $store->banner;
-    if (!$banner) {
-        $coverStyle = 'background: linear-gradient(120deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #0f172a));';
-    } elseif (preg_match('/^(linear-gradient|radial-gradient|#|rgb)/', $banner)) {
-        $coverStyle = "background: {$banner};";
-    } else {
-        $coverStyle = "background-image: url('{$banner}');";
-    }
 
     $socialLinks = is_array($store->social_links) ? $store->social_links : [];
     $catalogShown = false;
@@ -67,83 +60,77 @@
          },
      }">
 
-    <div class="bp-cover" style="{{ $coverStyle }}" role="img" aria-label="Sampul {{ $store->name }}"></div>
-
     <div class="bp-shell">
-        {{-- Identitas brand: kolom menempel di desktop --}}
+        {{-- Identitas ringkas tanpa cover atas agar halaman lebih lega --}}
         <aside class="bp-side">
             <div class="bp-card">
-                <div class="bp-avatar {{ $store->isPro() ? 'is-pro' : '' }}">
-                    @if($store->logo)
-                        <img src="{{ asset('storage/' . $store->logo) }}" alt="{{ $store->name }}" width="96" height="96">
-                    @else
-                        <span>{{ strtoupper(mb_substr($store->name, 0, 2)) }}</span>
+                <div class="bp-id-row">
+                    <div class="bp-avatar {{ $store->isPro() ? 'is-pro' : '' }}">
+                        @if($store->logo)
+                            <img src="{{ asset('storage/' . $store->logo) }}" alt="{{ $store->name }}" width="56" height="56">
+                        @else
+                            <span>{{ strtoupper(mb_substr($store->name, 0, 2)) }}</span>
+                        @endif
+                    </div>
+
+                    <div class="bp-id-text">
+                        <h1 class="bp-name">
+                            {{ $store->name }}
+                            <i class="ph-fill ph-seal-check" title="Terverifikasi"></i>
+                            @if($store->isPro())
+                                <span class="bp-pro">PRO</span>
+                            @endif
+                        </h1>
+                        @if(!empty($store->description))
+                            <p class="bp-bio">{{ $store->description }}</p>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="bp-subbar">
+                    <div class="bp-socials">
+                        @foreach($socialLinks as $social)
+                            @php $platform = strtolower($social['platform'] ?? 'custom'); @endphp
+                            <a href="{{ $social['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['name'] ?? ucfirst($platform) }}">
+                                <x-store-social-icon :platform="$platform" class="w-3.5 h-3.5" />
+                            </a>
+                        @endforeach
+                        @if(auth()->id() === $store->user_id)
+                            <a href="{{ route('tenant.appearance.index') }}" title="Atur tampilan" aria-label="Atur tampilan">
+                                <i class="ph ph-paint-brush"></i>
+                            </a>
+                        @endif
+                        <button type="button" @click="share()" title="Bagikan halaman" aria-label="Bagikan halaman ini">
+                            <i class="ph" :class="copied ? 'ph-check' : 'ph-share-network'"></i>
+                        </button>
+                    </div>
+
+                    @if(auth()->id() !== $store->user_id)
+                        <div class="bp-pill-group">
+                            <button type="button" @click="toggleFollow()" class="bp-pill-btn" :class="{ 'is-active': isFollowing }">
+                                <i class="ph" :class="isFollowing ? 'ph-check' : 'ph-user-plus'"></i>
+                                <span x-text="isFollowing ? 'Mengikuti' : 'Ikuti'">Ikuti</span>
+                            </button>
+                            <button type="button" class="bp-pill-btn"
+                                    @click="@auth window.dispatchEvent(new CustomEvent('open-chat-with-store', { detail: { store_id: {{ $store->id }}, store_name: '{{ addslashes($store->name) }}', store_slug: '{{ $store->slug }}', store_logo: '{{ $store->logo ? asset('storage/' . $store->logo) : '' }}' } })) @else window.location.href = '{{ route('login') }}' @endauth">
+                                <i class="ph ph-chat-circle"></i> Chat
+                            </button>
+                        </div>
                     @endif
                 </div>
 
-                <h1 class="bp-name">
-                    {{ $store->name }}
-                    <i class="ph-fill ph-seal-check" title="Terverifikasi"></i>
-                    @if($store->isPro())
-                        <span class="bp-pro">PRO</span>
-                    @endif
-                </h1>
-
-                @if(!empty($store->description))
-                    <p class="bp-bio">{{ $store->description }}</p>
+                @if(isset($profileLinks) && $profileLinks->isNotEmpty())
+                    @include('store._partials._brand_links')
                 @endif
 
-                <ul class="bp-meta">
-                    @if($storeReviewCount > 0)
-                        <li><i class="ph ph-star"></i> <b>{{ number_format($storeRating, 1) }}</b> ({{ $storeReviewCount }})</li>
-                    @endif
-                    <li><b>{{ $products->total() }}</b> produk</li>
-                    <li><b x-text="followersCount">{{ $store->followers()->count() }}</b> pengikut</li>
-                </ul>
-
-                <div class="bp-actions">
-                    @if(auth()->id() === $store->user_id)
-                        <a href="{{ route('tenant.appearance.index') }}" class="bp-btn bp-btn-primary">
-                            <i class="ph ph-paint-brush"></i> Atur tampilan
-                        </a>
-                    @else
-                        <button type="button" @click="toggleFollow()" class="bp-btn" :class="isFollowing ? 'bp-btn-ghost' : 'bp-btn-primary'">
-                            <i class="ph" :class="isFollowing ? 'ph-check' : 'ph-user-plus'"></i>
-                            <span x-text="isFollowing ? 'Mengikuti' : 'Ikuti'">Ikuti</span>
-                        </button>
-                        <button type="button" class="bp-btn bp-btn-ghost"
-                                @click="@auth window.dispatchEvent(new CustomEvent('open-chat-with-store', { detail: { store_id: {{ $store->id }}, store_name: '{{ addslashes($store->name) }}', store_slug: '{{ $store->slug }}', store_logo: '{{ $store->logo ? asset('storage/' . $store->logo) : '' }}' } })) @else window.location.href = '{{ route('login') }}' @endauth">
-                            <i class="ph ph-chat-circle"></i> Chat
-                        </button>
-                    @endif
-                    <button type="button" @click="share()" class="bp-btn bp-btn-ghost bp-btn-icon" aria-label="Bagikan halaman ini">
-                        <i class="ph" :class="copied ? 'ph-check' : 'ph-share-network'"></i>
-                    </button>
-                </div>
-
                 @if(isset($myAffiliateLink))
-                    <div x-data="{ affiliateCopied: false }">
-                        <button type="button" class="bp-btn bp-btn-ghost bp-btn-block"
+                    <div x-data="{ affiliateCopied: false }" style="margin-top: 10px;">
+                        <button type="button" class="bp-pill-btn bp-pill-block"
                                 @click="navigator.clipboard.writeText('{{ $myAffiliateLink }}'); affiliateCopied = true; setTimeout(() => affiliateCopied = false, 2500)">
                             <i class="ph" :class="affiliateCopied ? 'ph-check' : 'ph-coins'"></i>
                             <span x-text="affiliateCopied ? 'Link disalin' : 'Link afiliasi ({{ (float) ($store->default_affiliate_commission ?? 10) }}%)'">Link afiliasi</span>
                         </button>
                     </div>
-                @endif
-
-                @if(count($socialLinks) > 0)
-                    <div class="bp-socials">
-                        @foreach($socialLinks as $social)
-                            @php $platform = strtolower($social['platform'] ?? 'custom'); @endphp
-                            <a href="{{ $social['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $social['name'] ?? ucfirst($platform) }}">
-                                <x-store-social-icon :platform="$platform" class="w-4 h-4" />
-                            </a>
-                        @endforeach
-                    </div>
-                @endif
-
-                @if(isset($profileLinks) && $profileLinks->isNotEmpty())
-                    @include('store._partials._brand_links')
                 @endif
             </div>
         </aside>
